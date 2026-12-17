@@ -39,6 +39,7 @@ import net.typeblog.shelter.util.LocalStorageManager;
 import net.typeblog.shelter.util.SettingsManager;
 import net.typeblog.shelter.util.UriForwardProxy;
 import net.typeblog.shelter.util.Utility;
+import net.typeblog.shelter.util.UpdateChecker;
 
 public class MainActivity extends AppCompatActivity {
     public static final String BROADCAST_CONTEXT_MENU_CLOSED = "net.typeblog.shelter.broadcast.CONTEXT_MENU_CLOSED";
@@ -102,6 +103,8 @@ public class MainActivity extends AppCompatActivity {
         } else {
             // Initialize the settings
             SettingsManager.getInstance().applyAll();
+            // Look for a newer release once per launch
+            UpdateChecker.checkOnLaunch(this);
             // Initialize the app (start by binding the services)
             bindServices();
         }

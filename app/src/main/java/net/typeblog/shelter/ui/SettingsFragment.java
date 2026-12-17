@@ -83,6 +83,10 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         // Open source code url on click
         findPreference(SETTINGS_SOURCE_CODE)
                 .setOnPreferenceClickListener(this::openSummaryUrl);
+        findPreference("settings_check_update").setOnPreferenceClickListener(p -> {
+            net.typeblog.shelter.util.UpdateChecker.check(requireActivity(), true);
+            return true;
+        });
         findPreference(SETTINGS_BUG_REPORT)
                 .setOnPreferenceClickListener(this::openSummaryUrl);
         findPreference(SETTINGS_PATREON)

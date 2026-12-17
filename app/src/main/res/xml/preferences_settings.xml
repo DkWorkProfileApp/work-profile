@@ -52,6 +52,10 @@
             android:summary="@string/settings_developer_name" />
 
         <androidx.preference.Preference
+            android:key="settings_check_update"
+            android:title="@string/settings_check_update" />
+
+        <androidx.preference.Preference
             android:key="settings_version"
             android:title="@string/settings_version" />
 
