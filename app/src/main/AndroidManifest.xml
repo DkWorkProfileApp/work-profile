@@ -117,7 +117,7 @@
         <!-- A FileProvider that proxies opened Fd from the other profile -->
         <provider
             android:name="net.typeblog.shelter.util.FileProviderProxy"
-            android:authorities="net.typeblog.shelter.files"
+            android:authorities="com.workprofile.app.files"
             android:grantUriPermissions="true"
             android:exported="false">
             <meta-data
@@ -128,7 +128,7 @@
         <!-- A DocumentsProvider that lists files in another profile -->
         <provider
             android:name="net.typeblog.shelter.util.CrossProfileDocumentsProvider"
-            android:authorities="net.typeblog.shelter.documents"
+            android:authorities="com.workprofile.app.documents"
             android:grantUriPermissions="true"
             android:permission="android.permission.MANAGE_DOCUMENTS"
             android:exported="true"

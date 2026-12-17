@@ -1,3 +1,13 @@
+# Work Profile
+
+Work Profile is a fork of [Shelter](https://gitea.angry.im/PeterCxy/Shelter) by Peter Cai, released under the GNU GPLv3 like the original.
+It isolates and freezes any app inside an Android work profile, with a light theme and its own package id (`com.workprofile.app`), so it installs beside official Shelter.
+Only one work profile can exist per device, so remove Shelter's profile before setting this one up.
+
+Signed APKs are published on this repo's Releases page. For automatic updates, add this repo to [Obtainium](https://github.com/ImranR98/Obtainium).
+
+---
+
 Shelter
 ===
 

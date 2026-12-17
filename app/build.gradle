@@ -41,15 +41,29 @@ android {
     compileSdk 35
     buildToolsVersion = '35.0.0'
     defaultConfig {
-        applicationId "net.typeblog.shelter"
+        applicationId "com.workprofile.app"
         minSdkVersion 24
         targetSdkVersion 35
         versionCode getVersionCode()
-        versionName getVersionName()
+        versionName(System.getenv("WP_VERSION_NAME") ?: (getVersionName() ?: "0.1-dev"))
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    signingConfigs {
+        release {
+            if (System.getenv("WP_KEYSTORE_PATH")) {
+                storeFile file(System.getenv("WP_KEYSTORE_PATH"))
+                storeType "pkcs12"
+                storePassword System.getenv("WP_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("WP_KEY_ALIAS")
+                keyPassword System.getenv("WP_KEYSTORE_PASSWORD")
+            }
+        }
     }
     buildTypes {
         release {
+            if (System.getenv("WP_KEYSTORE_PATH")) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
