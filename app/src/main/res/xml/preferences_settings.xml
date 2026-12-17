@@ -47,6 +47,11 @@
         android:title="@string/settings_about">
 
         <androidx.preference.Preference
+            android:key="settings_developer"
+            android:title="@string/settings_developer"
+            android:summary="@string/settings_developer_name" />
+
+        <androidx.preference.Preference
             android:key="settings_version"
             android:title="@string/settings_version" />
 

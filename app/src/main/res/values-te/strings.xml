@@ -113,7 +113,7 @@
     <string name="app_context_menu_title">%s కోసం ఆపరేషన్స్</string>
     <string name="uninstall_fail_system_app">షెల్టర్ కంట్రోల్ లో లేని ప్రొఫైల్‌లో సిస్టమ్ యాప్‌లను అన్‌ఇన్‌స్టాల్ చేయలేరు.</string>
     <string name="continue_anyway">ఏదైనా కొనసాగించండి</string>
-    <string name="app_name" translatable="false"/>
+    <string name="app_name" translatable="false">Work Profile</string>
     <string name="freeze_app">ఫ్రిజ్</string>
     <string name="first_run_alert_cancel">వీడ్కోలు</string>
     <string name="setup_wizard_ready">సిద్ధంగా ఉన్నారా?</string>
