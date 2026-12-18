@@ -238,6 +238,28 @@ public class ShelterService extends Service {
         }
 
         @Override
+        public boolean setAppPaused(String packageName, boolean paused) {
+            if (!mIsProfileOwner)
+                throw new IllegalArgumentException("Cannot pause app without being profile owner");
+
+            // setPackagesSuspended returns the packages that could not be changed
+            String[] failed = mPolicyManager.setPackagesSuspended(
+                    mAdminComponent, new String[]{packageName}, paused);
+            return failed == null || failed.length == 0;
+        }
+
+        @Override
+        public boolean isAppPaused(String packageName) {
+            if (!mIsProfileOwner) return false;
+
+            try {
+                return mPolicyManager.isPackageSuspended(mAdminComponent, packageName);
+            } catch (PackageManager.NameNotFoundException e) {
+                return false;
+            }
+        }
+
+        @Override
         public boolean hasUsageStatsPermission() {
             return Utility.checkUsageStatsPermission(ShelterService.this);
         }

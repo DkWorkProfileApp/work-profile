@@ -47,4 +47,5 @@ jobs:
           tag_name: v0.1.${{ github.run_number }}
           name: Work Profile 0.1.${{ github.run_number }}
           files: WorkProfile-*.apk
+          body_path: .github/release-notes.md
           make_latest: true

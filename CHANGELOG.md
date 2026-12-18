@@ -2,7 +2,12 @@
 
 All notable changes to Work Profile are listed here. Release builds are available on the [Releases page](https://github.com/DkWorkProfileApp/work-profile/releases).
 
-## Unreleased
+## 0.1.6
+
+- Focus pause: long-press an app in the Work Profile tab → Pause (Focus). The app is suspended (greyed icon, notifications hidden) without being frozen; tap again to resume.
+- Bug Report and Translate links in Settings now point to this project on GitHub.
+
+## 0.1.5
 
 - Professional README, security policy and issue templates.
 

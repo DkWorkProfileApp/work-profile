@@ -20,6 +20,8 @@ interface IShelterService {
     void uninstallApp(in ApplicationInfoWrapper app, IAppInstallCallback callback);
     void freezeApp(in ApplicationInfoWrapper app);
     void unfreezeApp(in ApplicationInfoWrapper app);
+    boolean setAppPaused(String packageName, boolean paused);
+    boolean isAppPaused(String packageName);
     boolean hasUsageStatsPermission();
     boolean hasSystemAlertPermission();
     boolean hasAllFileAccessPermission();

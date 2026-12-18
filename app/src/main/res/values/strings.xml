@@ -50,6 +50,7 @@
     <string name="create_unfreeze_shortcut">Create Unfreeze and/or Launch Shortcut</string>
     <string name="unfreeze_and_launch">Unfreeze and Launch</string>
     <string name="auto_freeze">Auto Freeze</string>
+    <string name="focus_pause_app">Pause (Focus)</string>
     <string name="allow_cross_profile_widgets">Allow Widgets in Main Profile</string>
     <string name="allow_cross_profile_interaction">Allow Cross-Profile Interaction</string>
 
@@ -86,9 +87,9 @@
     <string name="settings_source_code">Source Code</string>
     <string name="settings_source_code_url" translatable="false">https://github.com/DkWorkProfileApp/work-profile</string>
     <string name="settings_translate">Translate</string>
-    <string name="settings_translate_url" translatable="false">https://weblate.typeblog.net/projects/shelter/shelter/</string>
+    <string name="settings_translate_url" translatable="false">https://github.com/DkWorkProfileApp/work-profile</string>
     <string name="settings_bug_report">Bug Report / Issue Tracker</string>
-    <string name="settings_bug_report_url" translatable="false">https://lists.sr.ht/~petercxy/shelter</string>
+    <string name="settings_bug_report_url" translatable="false">https://github.com/DkWorkProfileApp/work-profile/issues</string>
     <string name="settings_patreon" translatable="false">Patreon</string>
     <string name="settings_patreon_url" translatable="false">https://www.patreon.com/PeterCxy</string>
 
@@ -102,6 +103,9 @@
     <string name="uninstall_success">Application \"%s\" uninstalled successfully</string>
     <string name="freeze_success">Application \"%s\" frozen successfully</string>
     <string name="unfreeze_success">Application \"%s\" unfrozen successfully</string>
+    <string name="focus_paused">\"%s\" paused. Notifications are hidden until you resume it.</string>
+    <string name="focus_resumed">\"%s\" resumed</string>
+    <string name="focus_failed">Could not change \"%s\". System apps and the launcher cannot be paused.</string>
     <string name="clone_fail_system_app">Cannot clone system apps to a profile that Work Profile has no control of.</string>
     <string name="uninstall_fail_system_app">Cannot uninstall system apps in a profile that Work Profile has no control of.</string>
     <string name="unsupported_launcher">Cannot add shortcuts to your launcher. Please contact the developer for more information.</string>

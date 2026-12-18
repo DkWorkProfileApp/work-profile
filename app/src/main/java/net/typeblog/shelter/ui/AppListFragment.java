@@ -60,6 +60,7 @@ public class AppListFragment extends BaseFragment {
     private static final int MENU_ITEM_AUTO_FREEZE = 10007;
     private static final int MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET = 10008;
     private static final int MENU_ITEM_ALLOW_CROSS_PROFILE_INTERACTION = 10009;
+    private static final int MENU_ITEM_FOCUS_PAUSE = 10010;
 
     private IShelterService mService = null;
     private boolean mIsRemote = false;
@@ -298,6 +299,13 @@ public class AppListFragment extends BaseFragment {
                 menu.add(Menu.NONE, MENU_ITEM_FREEZE, Menu.NONE, R.string.freeze_app);
                 menu.add(Menu.NONE, MENU_ITEM_LAUNCH, Menu.NONE, R.string.launch);
             }
+            // Focus: suspend the app (icon greyed out, notifications hidden) without freezing it
+            if (!mSelectedApp.isHidden()) {
+                MenuItem focusPause =
+                        menu.add(Menu.NONE, MENU_ITEM_FOCUS_PAUSE, Menu.NONE, R.string.focus_pause_app);
+                focusPause.setCheckable(true);
+                focusPause.setChecked(isAppPaused(mSelectedApp.getPackageName()));
+            }
             // Cross-profile widget / packages settings is also limited to work profile
             MenuItem crossProfileWdiegt =
                     menu.add(Menu.NONE, MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET, Menu.NONE,
@@ -412,6 +420,21 @@ public class AppListFragment extends BaseFragment {
                             LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
                 }
                 return true;
+            case MENU_ITEM_FOCUS_PAUSE: {
+                boolean pause = !item.isChecked();
+                boolean ok = false;
+                try {
+                    ok = mService.setAppPaused(mSelectedApp.getPackageName(), pause);
+                } catch (RemoteException | RuntimeException ignored) {
+
+                }
+                int message = !ok ? R.string.focus_failed
+                        : (pause ? R.string.focus_paused : R.string.focus_resumed);
+                Toast.makeText(getContext(),
+                        getString(message, mSelectedApp.getLabel()), Toast.LENGTH_SHORT).show();
+                if (ok) item.setChecked(pause);
+                return true;
+            }
             case MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET: {
                 boolean newState = !item.isChecked();
                 try {
@@ -448,6 +471,14 @@ public class AppListFragment extends BaseFragment {
         }
 
         return super.onContextItemSelected(item);
+    }
+
+    private boolean isAppPaused(String packageName) {
+        try {
+            return mService.isAppPaused(packageName);
+        } catch (RemoteException | RuntimeException e) {
+            return false;
+        }
     }
 
     void installOrUninstall(final ApplicationInfoWrapper app, final boolean isInstall) {
