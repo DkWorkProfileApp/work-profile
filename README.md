@@ -1,63 +1,75 @@
-# Work Profile
+<h1 align="center">Work Profile</h1>
 
-Developed and maintained by **Deepak Yadav**.
+<p align="center">
+  Isolate, freeze and control apps in an Android work profile.
+</p>
 
-Work Profile is a fork of [Shelter](https://gitea.angry.im/PeterCxy/Shelter) by Peter Cai, released under the GNU GPLv3 like the original.
-It isolates and freezes any app inside an Android work profile, with a light theme and its own package id (`com.workprofile.app`), so it installs beside official Shelter.
-Only one work profile can exist per device, so remove Shelter's profile before setting this one up.
-
-Signed APKs are published on this repo's Releases page. For automatic updates, add this repo to [Obtainium](https://github.com/ImranR98/Obtainium).
+<p align="center">
+  <a href="https://github.com/DkWorkProfileApp/work-profile/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DkWorkProfileApp/work-profile?label=release&color=7c6cf2"></a>
+  <a href="LICENSE"><img alt="License: GPL v3" src="https://img.shields.io/github/license/DkWorkProfileApp/work-profile?color=blue"></a>
+  <img alt="Android 7.0+" src="https://img.shields.io/badge/Android-7.0%2B-3ddc84?logo=android&logoColor=white">
+</p>
 
 ---
 
-Shelter
-===
+## About
 
-Shelter is a Free and Open-Source (FOSS) app that leverages the "Work Profile" feature of Android to provide an isolated space that you can install or clone apps into.
+**Work Profile** uses Android's built-in work profile feature to give you a separate, isolated space for apps. Apps inside it keep their own data, accounts and storage, and can be frozen so they don't run in the background until you need them.
 
-Downloads
-===
+It is a good fit for running a second copy of an app (for example, a second account of a social or messaging app), keeping work and personal apps apart, or stopping apps from waking up and tracking you in the background.
 
-- [F-Droid](https://f-droid.org/app/net.typeblog.shelter) (Signed by F-Droid)
-- Custom F-Droid Repository (Signed by PeterCxy, contains latest development versions):
-  - [Click here](fdroidrepos://fdroid.typeblog.net/repo/?fingerprint=1A7E446C491C80BC2F83844A26387887990F97F2F379AE7B109679FEAE3DBC8C) to add from your phone
-  - Or scan the following QR-code:  
-  ![](fdroid_custom_repo.png)
-  - Or setup manually:
-    - Url: https://fdroid.typeblog.net/repo
-    - Fingerprint: `1A 7E 44 6C 49 1C 80 BC 2F 83 84 4A 26 38 78 87 99 0F 97 F2 F3 79 AE 7B 10 96 79 FE AE 3D BC 8C`
+## Features
 
-You cannot switch between versions listed above that have different signature without uninstalling Shelter first.
+- **Isolation** – install or clone any app into the work profile, with its own data and accounts
+- **Freeze apps** – stop apps inside the profile from running or being woken up when you aren't using them
+- **Auto-freeze** – optionally freeze apps again after the screen is locked
+- **Unfreeze-and-launch shortcuts** – home-screen shortcuts that unfreeze and open an app in one tap
+- **Two copies of the same app** – run one copy in your main profile and one in the work profile
+- **File Shuttle** – move files between the main and work profile
+- **Cross-profile allowlist** – let selected apps (e.g. a keyboard) interact across profiles
+- **Built-in updates** – the app checks this repository for new releases and installs them for you
+- **Light, clean interface** with its own package id (`com.workprofile.app`), so it installs beside other work-profile apps
 
-Features
-===
+## Requirements
 
-- Installing apps inside a work profile for isolation
-- "Freeze" apps inside the work profile to prevent them from running or being woken up when you are not actively using them
-- Installing two copies of the same app on the same device
+- Android 7.0 (API 24) or newer
+- No root required
+- Only one work profile can exist on a device. If another app (such as Shelter or a company MDM) already created one, remove it first in **Settings → Accounts / Users**.
 
-Discussion & Support
-===
+## Install
 
-- [Mailing List](https://lists.sr.ht/~petercxy/shelter)
-- Matrix Chat Room: #shelter:neo.angry.im
+1. Open the [latest release](https://github.com/DkWorkProfileApp/work-profile/releases/latest).
+2. Download `WorkProfile-<version>.apk`.
+3. Open the file on your phone and allow **Install unknown apps** for your browser or file manager when asked.
+4. Launch **Work Profile** and follow the setup guide to create the work profile.
 
-__The GitHub Issue list and pull requests are not checked regularly. Please use the mailing list instead.__
+## Updates
 
-Caveats & Known Issues
-===
+- **In-app:** the app checks for a new release on launch. You can also check manually in **Settings → Check for updates**.
+- **Obtainium (optional):** add `https://github.com/DkWorkProfileApp/work-profile` to [Obtainium](https://github.com/ImranR98/Obtainium) to get update notifications.
 
-- Some caveats and known issues are discussed during the setup process of Shelter. __Please read through text in the setup wizard carefully__.
-- Shelter is only as safe as the Work Profile implementation of the Android OS you are using. For details, see <https://support.google.com/work/android/answer/6191949?hl=en>
+All releases are signed with the same key, so updates install over the existing app without losing data.
 
-State of the Project, Feature Requests, etc.
-===
+## Uninstall
 
-Since Shelter simply makes use of the Work Profile APIs exposed by Android, there is a limited set of features that are possible to implement via the app. As we do not intend on leveraging (or "abusing") adb privileges, the features of Shelter can only be a strict subset of the exposed, unprivileged APIs.
+Delete the work profile first in **Settings → Accounts** (or **Settings → Users**), then uninstall the app normally.
 
-As a result, we do not intend on adding a lot of new features to Shelter going forward, unless there is to be big changes in the capabilities of work profile APIs. Shelter is currently in an effective **maintenance mode**. Nevertheless, the author is still committed to regularly **adapting Shelter to all new Android versions as soon as possible after they are released** -- this includes upgrading the target SDK level, adapting to any new features or restrictions introduced by the new Android version, updating all dependencies, and so on. The author still relies on Shelter for his daily life, so Shelter will **not** become abandonware in the forseeable future.
+## Known limitations
 
-Uninstalling
-===
+- Work Profile is only as secure as the work profile implementation of your device's Android version. See [Google's work profile documentation](https://support.google.com/work/android/answer/6191949?hl=en).
+- On some Realme / ColorOS builds, the **Personal** tab in system Settings can be slow while any work profile exists.
+- Devices with Android's Advanced Protection mode enabled block installing apps from outside the Play Store.
 
-To uninstall Shelter, please delete the work profile first in Settings -> Accounts, and then uninstall the Shelter app normally.
+## Reporting issues
+
+Found a bug or have an idea? Please [open an issue](https://github.com/DkWorkProfileApp/work-profile/issues/new/choose). For security problems, see [SECURITY.md](SECURITY.md).
+
+## Developer
+
+Developed and maintained by **Deepak Yadav**.
+
+## License & credits
+
+Work Profile is free software, licensed under the [GNU General Public License v3.0](LICENSE).
+
+It is based on [Shelter](https://gitea.angry.im/PeterCxy/Shelter) by **Peter Cai** and its contributors, also released under GPLv3. Many thanks to the Shelter project for the foundation this app is built on.

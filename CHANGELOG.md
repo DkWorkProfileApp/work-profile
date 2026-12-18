@@ -1,3 +1,33 @@
+# Changelog
+
+All notable changes to Work Profile are listed here. Release builds are available on the [Releases page](https://github.com/DkWorkProfileApp/work-profile/releases).
+
+## Unreleased
+
+- Professional README, security policy and issue templates.
+
+## 0.1.4
+
+- In-app updates: checks for a new release on launch and from Settings → Check for updates, then downloads and installs the signed APK.
+
+## 0.1.3
+
+- Developer credit and project links updated across the app.
+- User-facing text renamed to Work Profile.
+
+## 0.1.0 – 0.1.2
+
+- First release of Work Profile, based on Shelter 1.9.1.
+- New name and own package id (`com.workprofile.app`), so it installs beside Shelter.
+- Light lavender theme.
+- Signed release builds published automatically on GitHub Releases.
+
+---
+
+# Shelter history (upstream)
+
+The entries below are from the original [Shelter](https://gitea.angry.im/PeterCxy/Shelter) project by Peter Cai.
+
 1.9.1 (445)
 ===
 
