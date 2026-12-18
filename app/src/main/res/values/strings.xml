@@ -41,7 +41,7 @@
     <string name="batch_operation">Batch operation</string>
 
     <!-- App Context Menu -->
-    <string name="clone_to_work_profile">Clone to Work Profile (Work Profile)</string>
+    <string name="clone_to_work_profile">Add another account (clone to Work Profile)</string>
     <string name="clone_to_main_profile">Clone to Main Profile</string>
     <string name="uninstall_app">Uninstall</string>
     <string name="freeze_app">Freeze</string>
@@ -51,6 +51,17 @@
     <string name="unfreeze_and_launch">Unfreeze and Launch</string>
     <string name="auto_freeze">Auto Freeze</string>
     <string name="focus_pause_app">Pause (Focus)</string>
+
+    <!-- Multiple accounts -->
+    <string name="clone_button">Clone</string>
+    <string name="clone_confirm_title">Add another account for %s?</string>
+    <string name="clone_confirm_message">A second, separate copy of %s will be added to the Work Profile. Open it from the Work Profile tab (or the work section of your launcher) and sign in with your other account.</string>
+    <string name="clone_confirm_positive">Clone</string>
+    <string name="tip_multi_account_title">Use two accounts in any app</string>
+    <string name="tip_multi_account_body">Tap Clone next to any app to add a second copy in the Work Profile. Each copy has its own login, data and notifications.</string>
+    <string name="tip_multi_account_private_space">Need a third copy? On Android 15 and later, open Settings → Security &amp; privacy → Private space, set it up, and install the app there too.</string>
+    <string name="tip_open_settings">Open Settings</string>
+    <string name="tip_got_it">Got it</string>
     <string name="allow_cross_profile_widgets">Allow Widgets in Main Profile</string>
     <string name="allow_cross_profile_interaction">Allow Cross-Profile Interaction</string>
 

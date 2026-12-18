@@ -2,6 +2,15 @@
 
 All notable changes to Work Profile are listed here. Release builds are available on the [Releases page](https://github.com/DkWorkProfileApp/work-profile/releases).
 
+## 0.1.8
+
+- Two accounts in any app: every app in the Main tab now has a **Clone** button that adds a second, separate copy to the Work Profile.
+- New tip card in the Main tab explaining how to get a third copy with Android's Private Space (Android 15 and later).
+
+## 0.1.7
+
+- New lavender shield app icon with adaptive icon support.
+
 ## 0.1.6
 
 - Focus pause: long-press an app in the Work Profile tab → Pause (Focus). The app is suspended (greyed icon, notifications hidden) without being frozen; tap again to resume.

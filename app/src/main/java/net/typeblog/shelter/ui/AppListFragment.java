@@ -1,6 +1,7 @@
 package net.typeblog.shelter.ui;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
@@ -13,6 +14,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.RemoteException;
+import android.provider.Settings;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -181,6 +183,11 @@ public class AppListFragment extends BaseFragment {
                 }
             });
         }
+        if (!mIsRemote) {
+            // One-tap "Clone" on every user app in the main profile
+            mAdapter.setPrimaryActionHandler(this::confirmCloneToWorkProfile,
+                    (app) -> !app.isSystem());
+        }
         mList.setAdapter(mAdapter);
         mList.setLayoutManager(new LinearLayoutManager(getActivity()));
         mList.setHasFixedSize(true);
@@ -188,7 +195,74 @@ public class AppListFragment extends BaseFragment {
         mSwipeRefresh.setOnRefreshListener(this::refresh);
         registerForContextMenu(mList);
 
+        setupMultiAccountTip(view);
+
         return view;
+    }
+
+    private void setupMultiAccountTip(View root) {
+        View card = root.findViewById(R.id.fragment_list_tip_card);
+        if (mIsRemote || LocalStorageManager.getInstance()
+                .getBoolean(LocalStorageManager.PREF_MULTI_ACCOUNT_TIP_DISMISSED)) {
+            card.setVisibility(View.GONE);
+            return;
+        }
+        card.setVisibility(View.VISIBLE);
+
+        boolean hasPrivateSpace = Build.VERSION.SDK_INT >= 35;
+        root.findViewById(R.id.fragment_list_tip_private_space)
+                .setVisibility(hasPrivateSpace ? View.VISIBLE : View.GONE);
+        View openSettings = root.findViewById(R.id.fragment_list_tip_open_settings);
+        openSettings.setVisibility(hasPrivateSpace ? View.VISIBLE : View.GONE);
+        openSettings.setOnClickListener((v) -> openPrivateSpaceSettings());
+
+        root.findViewById(R.id.fragment_list_tip_dismiss).setOnClickListener((v) -> {
+            LocalStorageManager.getInstance()
+                    .setBoolean(LocalStorageManager.PREF_MULTI_ACCOUNT_TIP_DISMISSED, true);
+            card.setVisibility(View.GONE);
+        });
+    }
+
+    private void openPrivateSpaceSettings() {
+        // Private space lives under Security & privacy; vendors may move it,
+        // so fall back to the main Settings screen if needed.
+        String[] actions = new String[] {
+                Settings.ACTION_SECURITY_SETTINGS,
+                Settings.ACTION_SETTINGS
+        };
+        for (String action : actions) {
+            try {
+                Intent intent = new Intent(action);
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                return;
+            } catch (ActivityNotFoundException ignored) {
+
+            }
+        }
+    }
+
+    private void confirmCloneToWorkProfile(final ApplicationInfoWrapper app) {
+        new AlertDialog.Builder(getContext())
+                .setTitle(getString(R.string.clone_confirm_title, app.getLabel()))
+                .setMessage(getString(R.string.clone_confirm_message, app.getLabel()))
+                .setPositiveButton(R.string.clone_confirm_positive, (d, w) -> cloneApp(app))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void cloneApp(final ApplicationInfoWrapper app) {
+        if (Utility.isMIUI() && !app.isSystem()) {
+            // Cannot clone non-system apps on MIUI
+            new AlertDialog.Builder(getContext())
+                    .setMessage(R.string.miui_cannot_clone)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .setNegativeButton(R.string.continue_anyway, (diag, button) ->
+                            installOrUninstall(app, true))
+                    .show();
+        } else {
+            installOrUninstall(app, true);
+        }
     }
 
     void refresh() {
@@ -357,19 +431,7 @@ public class AppListFragment extends BaseFragment {
 
         switch (item.getItemId()) {
             case MENU_ITEM_CLONE:
-                if (Utility.isMIUI() && !mSelectedApp.isSystem()) {
-                    // Cannot clone non-system apps on MIUI
-                    // Keep this variable intact when showing the dialog
-                    final ApplicationInfoWrapper selectedApp = mSelectedApp;
-                    new AlertDialog.Builder(getContext())
-                            .setMessage(R.string.miui_cannot_clone)
-                            .setPositiveButton(android.R.string.ok, null)
-                            .setNegativeButton(R.string.continue_anyway, (diag, button) ->
-                                    installOrUninstall(selectedApp, true))
-                            .show();
-                } else {
-                    installOrUninstall(mSelectedApp, true);
-                }
+                cloneApp(mSelectedApp);
                 return true;
             case MENU_ITEM_UNINSTALL:
                 installOrUninstall(mSelectedApp, false);

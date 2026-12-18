@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHolder> {
@@ -34,6 +35,8 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
         private TextView mPackage;
         // This text view shows the order of all selected items
         private TextView mSelectOrder;
+        // Optional inline action shown at the end of each row (e.g. "Clone")
+        private TextView mAction;
         int mIndex = -1;
         ViewHolder(View view) {
             super(view);
@@ -41,6 +44,11 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
             mTitle = view.findViewById(R.id.list_app_title);
             mPackage = view.findViewById(R.id.list_app_package);
             mSelectOrder = view.findViewById(R.id.list_app_select_order);
+            mAction = view.findViewById(R.id.list_app_action);
+            mAction.setOnClickListener((v) -> {
+                if (mIndex == -1 || mMultiSelectMode || mPrimaryActionHandler == null) return;
+                mPrimaryActionHandler.onPrimaryAction(mList.get(mIndex));
+            });
             view.setOnClickListener((v) -> onClick());
             if (mAllowMultiSelect) {
                 view.setOnLongClickListener((v) -> onLongClick());
@@ -165,6 +173,10 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
                 ApplicationInfoWrapper info = mList.get(mIndex);
                 mPackage.setText(info.getPackageName());
 
+                boolean showAction = mPrimaryActionHandler != null && !mMultiSelectMode
+                        && (mPrimaryActionFilter == null || mPrimaryActionFilter.test(info));
+                mAction.setVisibility(showAction ? View.VISIBLE : View.GONE);
+
                 if (info.isHidden()) {
                     String label = String.format(mLabelDisabled, info.getLabel());
                     mTitle.setText(label);
@@ -211,6 +223,10 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
         void showContextMenu(ApplicationInfoWrapper info, View view);
     }
 
+    interface PrimaryActionHandler {
+        void onPrimaryAction(ApplicationInfoWrapper info);
+    }
+
     interface ActionModeHandler {
         boolean createActionMode();
     }
@@ -231,6 +247,8 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
     private Map<String, Bitmap> mIconCache = new HashMap<>();
     private ContextMenuHandler mContextMenuHandler = null;
     private ActionModeHandler mActionModeHandler = null;
+    private PrimaryActionHandler mPrimaryActionHandler = null;
+    private Predicate<ApplicationInfoWrapper> mPrimaryActionFilter = null;
     private ActionModeCancelHandler mActionModeCancelHandler = null;
     private Handler mHandler = new Handler(Looper.getMainLooper());
 
@@ -246,6 +264,13 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
 
     void setContextMenuHandler(ContextMenuHandler handler) {
         mContextMenuHandler = handler;
+    }
+
+    // Show an inline action button on rows accepted by the filter (null = all rows)
+    void setPrimaryActionHandler(PrimaryActionHandler handler,
+                                 Predicate<ApplicationInfoWrapper> filter) {
+        mPrimaryActionHandler = handler;
+        mPrimaryActionFilter = filter;
     }
 
     // When we enter multi-select mode, we have to notify our parent fragment
