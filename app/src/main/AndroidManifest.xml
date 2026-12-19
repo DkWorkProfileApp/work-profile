@@ -42,12 +42,44 @@
         <!-- The main activity for UI -->
         <activity android:name=".ui.MainActivity"
             android:launchMode="singleTask"
+            android:exported="true" />
+
+        <!-- Launcher entries. Exactly one is enabled at a time (Settings -> Launcher icon). -->
+        <activity-alias android:name=".ui.LauncherDefault"
+            android:targetActivity=".ui.MainActivity"
+            android:enabled="true"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <activity-alias android:name=".ui.LauncherCalculator"
+            android:targetActivity=".ui.MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_disguise_calculator"
+            android:roundIcon="@drawable/ic_disguise_calculator"
+            android:label="@string/disguise_calculator_label">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias android:name=".ui.LauncherNotes"
+            android:targetActivity=".ui.MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/ic_disguise_notes"
+            android:roundIcon="@drawable/ic_disguise_notes"
+            android:label="@string/disguise_notes_label">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <!-- Setup Wizard -->
         <activity android:name=".ui.SetupWizardActivity"

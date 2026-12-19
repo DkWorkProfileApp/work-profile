@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.os.RemoteException;
 import android.provider.Settings;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -24,6 +25,7 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import net.typeblog.shelter.R;
 import net.typeblog.shelter.services.IShelterService;
+import net.typeblog.shelter.util.LauncherIconManager;
 import net.typeblog.shelter.util.SettingsManager;
 import net.typeblog.shelter.util.Utility;
 
@@ -41,6 +43,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     private static final String SETTINGS_AUTO_FREEZE_DELAY = "settings_auto_freeze_delay";
     private static final String SETTINGS_SKIP_FOREGROUND = "settings_dont_freeze_foreground";
     private static final String SETTINGS_PAYMENT_STUB = "settings_payment_stub";
+    private static final String SETTINGS_LAUNCHER_ICON = "settings_launcher_icon";
 
     private static final int[] AUTO_FREEZE_DELAY_SECONDS = new int[]{0, 60, 2 * 60, 5 * 60};
 
@@ -54,6 +57,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
     private CheckBoxPreference mPrefPaymentStub = null;
 
     private DropDownPreference mPrefAutoFreezeDelay = null;
+    private DropDownPreference mPrefLauncherIcon = null;
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
@@ -117,6 +121,19 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         mPrefSkipForeground = (CheckBoxPreference) findPreference(SETTINGS_SKIP_FOREGROUND);
         mPrefSkipForeground.setChecked(mManager.getSkipForegroundEnabled());
         mPrefSkipForeground.setOnPreferenceChangeListener(this);
+
+        // === Privacy ===
+        mPrefLauncherIcon = findPreference(SETTINGS_LAUNCHER_ICON);
+        mPrefLauncherIcon.setEntries(new String[]{
+                getString(R.string.launcher_icon_default),
+                getString(R.string.launcher_icon_calculator),
+                getString(R.string.launcher_icon_notes)});
+        mPrefLauncherIcon.setEntryValues(new String[]{
+                LauncherIconManager.STYLE_DEFAULT,
+                LauncherIconManager.STYLE_CALCULATOR,
+                LauncherIconManager.STYLE_NOTES});
+        mPrefLauncherIcon.setValue(LauncherIconManager.getCurrentStyle(requireContext()));
+        mPrefLauncherIcon.setOnPreferenceChangeListener(this);
 
         // Disable FileSuttle on Q for now
         // Supported on R and beyond
@@ -207,6 +224,10 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         } else if (preference == mPrefAutoFreezeDelay) {
             mManager.setAutoFreezeDelay(Integer.parseInt((String) newState));
             updateAutoFreezeDelay();
+            return true;
+        } else if (preference == mPrefLauncherIcon) {
+            LauncherIconManager.setStyle(requireContext(), (String) newState);
+            Toast.makeText(requireContext(), R.string.launcher_icon_changed, Toast.LENGTH_LONG).show();
             return true;
         } else if (preference == mPrefSkipForeground) {
             boolean enabled = (boolean) newState;

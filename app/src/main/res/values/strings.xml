@@ -143,4 +143,12 @@
     <string name="update_check_failed">Could not check for updates</string>
     <string name="update_allow_install">Allow Work Profile to install updates, then tap Update again</string>
     <string name="settings_check_update">Check for updates</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_launcher_icon">Launcher icon</string>
+    <string name="launcher_icon_default">Work Profile (default)</string>
+    <string name="launcher_icon_calculator">Calculator</string>
+    <string name="launcher_icon_notes">Notes</string>
+    <string name="launcher_icon_changed">Icon changed. Your launcher may take a few seconds to refresh.</string>
+    <string name="disguise_calculator_label">Calculator</string>
+    <string name="disguise_notes_label">Notes</string>
 </resources>

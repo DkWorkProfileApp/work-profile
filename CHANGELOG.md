@@ -2,6 +2,10 @@
 
 All notable changes to Work Profile are listed here. Release builds are available on the [Releases page](https://github.com/DkWorkProfileApp/work-profile/releases).
 
+## 0.1.9
+
+- Launcher icon disguise: Settings → Privacy → Launcher icon changes the home-screen name and icon to Calculator or Notes (or back to Work Profile).
+
 ## 0.1.8
 
 - Two accounts in any app: every app in the Main tab now has a **Clone** button that adds a second, separate copy to the Work Profile.
